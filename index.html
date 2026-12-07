@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assessment Kapal Layar Motor - Seaman Jaya Maritime Training Center</title>
+  <meta name="description" content="Latihan soal dan assessment online Kapal Layar Motor (Basic Safety Training) - Seaman Jaya Maritime Training Center.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="form-wrapper">
+    <!-- Header Banner Card -->
+    <div class="banner-card">
+      <img src="assets/banner.jpg" alt="Seaman Jaya Maritime Training Center" class="banner-img">
+    </div>
+
+    <!-- ==================== BAGIAN 1: IDENTITAS PESERTA ==================== -->
+    <section id="section-1" class="form-section active" aria-labelledby="form-main-title">
+      <div class="card title-card">
+        <div class="card-top-accent"></div>
+        <div class="card-body">
+          <h1 id="form-main-title" class="form-title">Assessment Kapal Layar Motor</h1>
+          <p class="form-desc">Silahkan isi Nama Lengkap dan Angkatan KLM.</p>
+          <hr class="card-divider">
+          <p class="required-note">* Menunjukkan pertanyaan yang wajib diisi</p>
+        </div>
+      </div>
+
+      <!-- Nama Peserta -->
+      <div class="card question-card" id="card-nama">
+        <div class="card-body">
+          <label for="input-nama" class="question-label">
+            Nama Peserta <span class="required-star" aria-hidden="true">*</span>
+          </label>
+          <div class="input-underline-wrap">
+            <input type="text" id="input-nama" name="nama" class="text-input" placeholder="Jawaban Anda" autocomplete="name">
+            <span class="input-underline"></span>
+          </div>
+          <p class="error-msg" id="error-nama" role="alert"></p>
+        </div>
+      </div>
+
+      <!-- Angkatan -->
+      <div class="card question-card" id="card-angkatan">
+        <div class="card-body">
+          <label for="input-angkatan" class="question-label">
+            Angkatan <span class="required-star" aria-hidden="true">*</span>
+          </label>
+          <div class="input-underline-wrap">
+            <input type="text" id="input-angkatan" name="angkatan" class="text-input" placeholder="Jawaban Anda">
+            <span class="input-underline"></span>
+          </div>
+          <p class="error-msg" id="error-angkatan" role="alert"></p>
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="card question-card" id="card-password">
+        <div class="card-body">
+          <label for="input-password" class="question-label">
+            Password <span class="required-star" aria-hidden="true">*</span>
+          </label>
+          <div class="input-underline-wrap password-wrap">
+            <input type="password" id="input-password" name="password" class="text-input" placeholder="Jawaban Anda" autocomplete="off">
+            <button type="button" id="toggle-password" class="toggle-pw-btn" aria-label="Tampilkan password" title="Tampilkan/Sembunyikan Password">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+              </svg>
+            </button>
+            <span class="input-underline"></span>
+          </div>
+          <p class="error-msg" id="error-password" role="alert"></p>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <div class="nav-left">
+          <button type="button" id="btn-next" class="btn btn-primary">Berikutnya</button>
+        </div>
+        <button type="button" id="btn-clear-1" class="btn btn-text">Kosongkan formulir</button>
+      </div>
+    </section>
+
+    <!-- ==================== BAGIAN 2: 50 SOAL PILIHAN GANDA ==================== -->
+    <section id="section-2" class="form-section" aria-labelledby="section-2-title">
+      <div class="card title-card">
+        <div class="card-top-accent"></div>
+        <div class="section-banner-bar">Bagian 2 dari 2</div>
+        <div class="card-body">
+          <h2 id="section-2-title" class="section-title">Assessment Kapal Layar Motor</h2>
+          <p class="form-desc">Selamat Mengerjakan!</p>
+        </div>
+      </div>
+
+      <!-- Sticky progress bar -->
+      <div class="progress-sticky" id="progress-sticky">
+        <div class="progress-info">
+          <span id="progress-text">0 dari 50 soal dijawab</span>
+          <span id="progress-percent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Questions container -->
+      <div id="questions-container"></div>
+
+      <div class="nav-row">
+        <div class="nav-left">
+          <button type="button" id="btn-back" class="btn btn-secondary">Kembali</button>
+          <button type="button" id="btn-submit" class="btn btn-primary">Kirim</button>
+        </div>
+        <button type="button" id="btn-clear-2" class="btn btn-text">Kosongkan formulir</button>
+      </div>
+    </section>
+
+    <!-- ==================== BAGIAN 3: HASIL / VIEWSCORE ==================== -->
+    <section id="section-results" class="form-section" aria-labelledby="results-title">
+      <div class="card title-card">
+        <div class="card-top-accent"></div>
+        <div class="card-body">
+          <div class="results-header-row">
+            <div>
+              <h2 id="results-title" class="form-title">Assessment Kapal Layar Motor</h2>
+              <p class="results-participant" id="results-participant"></p>
+            </div>
+            <div class="score-pill" aria-label="Skor Total">
+              <span class="score-label">Poin total</span>
+              <span class="score-value" id="score-total">0/100</span>
+            </div>
+          </div>
+          <hr class="card-divider">
+          <div class="results-stats-row">
+            <span class="stat-badge stat-correct" id="stat-correct">Benar: 0</span>
+            <span class="stat-badge stat-wrong" id="stat-wrong">Salah / Kosong: 0</span>
+            <span class="stat-badge stat-total">Total: 50 Soal</span>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter hasil jawaban">
+            <button type="button" class="filter-btn active" data-filter="all" id="filter-all" role="tab" aria-selected="true">Semua (50)</button>
+            <button type="button" class="filter-btn" data-filter="correct" id="filter-correct" role="tab" aria-selected="false">Benar (0)</button>
+            <button type="button" class="filter-btn" data-filter="wrong" id="filter-wrong" role="tab" aria-selected="false">Salah (0)</button>
+          </div>
+
+          <div class="results-actions">
+            <button type="button" id="btn-retry" class="btn btn-primary">Kerjakan Ulang</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review cards container -->
+      <div id="results-container"></div>
+
+      <div class="nav-row results-bottom-nav">
+        <button type="button" id="btn-retry-bottom" class="btn btn-primary">Kerjakan Ulang</button>
+      </div>
+    </section>
+
+    <footer class="form-footer">
+      <p>Assessment Kapal Layar Motor &bull; Seaman Jaya Maritime Training Center</p>
+    </footer>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
