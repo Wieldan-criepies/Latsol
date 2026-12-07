@@ -94,11 +94,11 @@
       setFieldError(cardAngkatan, errorAngkatan, "");
     }
 
-    if (!password) {
+    if (!password.trim()) {
       setFieldError(cardPassword, errorPassword, "Pertanyaan ini wajib diisi");
       valid = false;
       firstErrorCard = firstErrorCard || cardPassword;
-    } else if (password !== FORM_PASSWORD) {
+    } else if (password.trim().toLowerCase() !== FORM_PASSWORD.toLowerCase()) {
       setFieldError(cardPassword, errorPassword, "Password Salah!");
       valid = false;
       firstErrorCard = firstErrorCard || cardPassword;
