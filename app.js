@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const FORM_PASSWORD = "seamanjayaklm0121";
+  const FORM_PASSWORD = "daniel runggut";
   const POINTS_PER_QUESTION = 2;
 
   // State
